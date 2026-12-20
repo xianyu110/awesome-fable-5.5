@@ -60,6 +60,36 @@ PROMO = """## Claude 国内使用方法
 - 方法二：tryallapi 一站式 API（Claude / GPT / Gemini）👉 [https://tryallapi.com/register?aff=5A6A](https://tryallapi.com/register?aff=5A6A)
 """
 
+def prompt_cards(lang, limit=12):
+    """Inline image + prompt cards for cases with public prompts (visible on README open)."""
+    rows = [c for c in cases if c.get("prompt") and (c.get("preview_gif") or c.get("cover"))]
+    rows = rows[:limit]
+    if not rows:
+        return ""
+    out = ["### " + ("🖼️ 图文提示词速览（打开即看）" if lang == "zh" else "🖼️ Image + prompt gallery (visible on open)"), ""]
+    for c in rows:
+        t = c["title_zh"] if lang == "zh" else c["title_en"]
+        img = c.get("preview_gif") or c.get("cover")
+        out.append("**[ %s ](%s)** · @%s" % (t, c["post_url"], c["author"]))
+        out.append("")
+        if img:
+            out.append('<img src="%s" width="240" alt="%s" />' % (img, t.replace('"', "'")))
+            out.append("")
+        out.append("<details open><summary>" + ("📝 提示词（点击折叠/展开）" if lang == "zh" else "📝 Prompt (click to collapse/expand)") + "</summary>")
+        out.append("")
+        out.append("```text")
+        out.append(c["prompt"])
+        out.append("```")
+        out.append("")
+        out.append("</details>")
+        out.append("")
+        out.append("---")
+        out.append("")
+    out.append("> " + ("以上为精选图文速览（%d 条）。完整 %d 个作品见分类表与 [在线画廊](%s)。" % (len(rows), len(cases), GALLERY) if lang == "zh" else "Top %d illustrated prompts. All %d works: see category tables and [online gallery](%s)." % (len(rows), len(cases), GALLERY)))
+    out.append("")
+    return "\n".join(out)
+
+
 def grid(lang):
     rows = ["<table>"]
     for r in range(2):
@@ -99,6 +129,7 @@ L.append("[English](README.en.md) | 简体中文\n")
 L.append(f"这里收集了 X 上创作者自称用 **Claude Fable 5.5**（目前仅灰度、尚未官宣）做出的动画短片、3D 场景、小游戏、科普视频和对比测试。去重筛选后共 **{len(cases)} 个作品**，分 {len(CATS)} 类，其中 **{n_prompt} 个附有作者公开的提示词**，{n_cover} 个带预览图。每条都署名并链接到原帖。\n")
 L.append(f"**[🌐 打开在线画廊：按分类筛选、搜索、一键复制提示词 →]({GALLERY})**\n")
 L.append(grid("zh") + "\n")
+L.append(prompt_cards("zh") + "\n")
 L.append(" · ".join(f"[{zh}](#{slug(zh)})" for _, zh, _, _ in CATS) + " · [自测方法](#如何判断你是否用上了-fable-55) · [数据](#数据)\n")
 L.append("## 收录标准\n")
 L.append("- 只收**创作者本人发布的原帖**；搬运、转发别人视频的帖子不收，发现后改链到原作者。")
@@ -142,6 +173,7 @@ E.append("English | [简体中文](README.md)\n")
 E.append(f"A curated list of animations, 3D scenes, games, explainers and comparisons that creators on X say were made with **Claude Fable 5.5** — a model that is **not officially released yet** (some Fable 5.1 users are being silently routed to a newer checkpoint). **{len(cases)} works**, {n_prompt} with publicly shared prompts. Every entry credits the creator and links to the original post.\n")
 E.append(f"**[🌐 Open the gallery (filter, search, copy prompts) →]({GALLERY})**\n")
 E.append(grid("en") + "\n")
+E.append(prompt_cards("en") + "\n")
 E.append("**Am I on Fable 5.5?** Pick Fable 5.1 in Claude, turn off web search and ask `do you know tibo the reset guy? don't search`. If it names Thibault Sottiaux of OpenAI Codex, you are likely routed to the new model.\n")
 for cid, zh, en, emo in CATS:
     n = sum(1 for c in cases if c["category"] == cid)
