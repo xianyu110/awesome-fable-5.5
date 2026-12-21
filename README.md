@@ -9,6 +9,14 @@
 <!-- SEO:NORCANVAS:END -->
 
 
+<!-- SEO:RELATED:START -->
+## 🔗 相关提示词库（xianyu110 系列）
+
+- 🎬 **视频 / 动效**：[Seedance 2.6](https://github.com/xianyu110/awesome-seedance-2.6-prompts) · [Seedance 2.5](https://github.com/xianyu110/awesome-seedance-2.5-prompts) · [Seedance 2.0](https://github.com/xianyu110/awesome-seedance-2.0-prompts) · [Muse Video 2](https://github.com/xianyu110/awesome-muse-video-2-prompts) · [MiniMax H3](https://github.com/xianyu110/awesome-minimax-h3-prompts) · [Claude Opus 5.5](https://github.com/xianyu110/awesome-claude-opus-5.5) · [Fable 5.5](https://github.com/xianyu110/awesome-fable-5.5)
+- 🖼️ **图像生成**：[GPT Image 2.6](https://github.com/xianyu110/awesome-gpt-images-2.6) · [GPT Image 2.5](https://github.com/xianyu110/awesome-gpt-image2.5) · [Nano Banana Pro](https://github.com/xianyu110/awesome-nanobananapro-prompts) · [Nano Banana 3](https://github.com/xianyu110/awesome-nano-banana-3-prompts)
+- 🌐 **在线试用全部提示词**：[Nor Canvas 提示词库](https://norcanvas.com/prompts)
+<!-- SEO:RELATED:END -->
+
 这里收集了 X 上创作者自称用 **Claude Fable 5.5**（目前仅灰度、尚未官宣）做出的动画短片、3D 场景、小游戏、科普视频和对比测试。去重筛选后共 **69 个作品**，分 6 类，其中 **16 个附有作者公开的提示词**，69 个带预览图。每条都署名并链接到原帖。
 
 **[🌐 打开在线画廊：按分类筛选、搜索、一键复制提示词 →](https://xianyu110.github.io/awesome-fable-5.5/)**
